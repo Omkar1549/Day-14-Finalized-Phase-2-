@@ -2,6 +2,7 @@ import os
 import shutil
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, BackgroundTasks, status
 from fastapi.security import OAuth2PasswordRequestForm
+from fastapi.middleware.cors import CORSMiddleware # नवीन ॲड केलेलं
 from sqlalchemy.orm import Session
 from typing import List
 
@@ -15,9 +16,25 @@ except ImportError:
 models.Base.metadata.create_all(bind=database.engine)
 
 app = FastAPI(
-    title="Job Portal Pro: Day 14 AI PDF Parser 🤖",
-    description="Full Backend with PDF Parsing, AI Scoring, and Admin Dashboard",
-    version="1.2.0"
+    title="Job Portal Pro: Phase 3 War Mode ⚔️",
+    description="Backend for AI Job Portal - Now with Frontend Integration support",
+    version="1.5.0"
+)
+
+# --- DAY 15: CORS MIDDLEWARE ---
+# हे तुझ्या React frontend ला (localhost:3000) बॅकएंडशी बोलण्याची परवानगी देते.
+origins = [
+    "http://localhost:3000", # Standard React
+    "http://localhost:5173", # Vite (नवीन React version)
+    "http://127.0.0.1:3000",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"], # GET, POST, PUT, DELETE सर्वांना परवानगी
+    allow_headers=["*"],
 )
 
 UPLOAD_DIR = "uploads"
@@ -126,4 +143,9 @@ async def get_ai_description(job_title: str):
 
 @app.get("/")
 def root():
-    return {"message": "Phase 2 Complete! Ready for Phase 3 Interviews. 🎯"}
+    return {
+        "status": "Healthy",
+        "phase": "Day 15: Interview War Mode ⚔️",
+        "frontend_bridge": "CORS Enabled for React",
+        "ai_status": "Connected to Gemini 2.5 Flash"
+    }
